@@ -295,6 +295,10 @@ Every step's regex and five Gherkin examples are in the JSDoc block above it; `n
 
 All changes land via pull request against `2.0.x`; see the [issue tracker](https://github.com/webship/squarespace-steps/issues) for open work.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
