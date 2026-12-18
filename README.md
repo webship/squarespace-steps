@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/squarespace-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/squarespace-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/squarespace-steps) · [GitHub](https://github.com/webship/squarespace-steps) · [Issues](https://github.com/webship/squarespace-steps/issues) · [Releases](https://github.com/webship/squarespace-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/squarespace-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 A [webship-js](https://github.com/webship/webship-js) Cucumber/Playwright test project for [Squarespace](https://www.squarespace.com/) sites: navigation and the mobile menu, hero, footer, forms and the newsletter block, shop and cart, blog, gallery, site search, the announcement bar, the cookie banner, and the facts a page reports about itself.
 
 This repository contains:
@@ -181,6 +185,8 @@ npm install
 npx playwright install chromium
 ```
 
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
 ## Running tests
 
 ```bash
@@ -190,6 +196,12 @@ npm run test:examples         # checks the JSDoc examples and the feature steps 
 ```
 
 CI (`.github/workflows/test.yml`) runs the same flow on every push and pull request.
+
+## Users and roles
+
+None: the sites this covers have no sign-in, so no account is needed.
+
+Roles as Squarespace documents them: https://support.squarespace.com/hc/en-us/articles/206537287
 
 ## Test users
 
@@ -268,7 +280,6 @@ The steps live in `tests/step-definitions/` and are loaded through `squarespace.
 | `I decline the cookies` | When |
 
 Every Then step takes `should` or `should not`, every action takes `I`, `we` or no pronoun, and every failure is a friendly message with a hint (no assertion or Playwright stack). Each assertion polls its condition for the `minWaitTime.page` budget (at least 10 s) instead of reading the page once, and every click this pack performs settles the page before the next step.
-
 
 Forms: a field is found by its label as a person reads it ("Email", not "Email (required)"); a "Name" field is two fields, "First Name" and "Last Name". The form block (`.form-wrapper`) validates on the server: "I submit the form" posts the form to Squarespace, which shows the errors or stores the submission, so use it only on a site you own. The newsletter block (`.newsletter-form`) stops an empty or wrong address in the browser and sends nothing. The confirmation of the form block (`.sqs-form-block-submission-html`) was not observed on a live site, because that needs a real submission; the newsletter confirmation (`.form-submission-text`) and the error markup were read from Squarespace's own scripts and pages.
 
